@@ -5,7 +5,7 @@ window.PORTFOLIO = {
   location: "Pune, Maharashtra, India",
   email: "gauravwaghmode78@gmail.com",
   phone: "7987278309",
-  linkedin: "https://linkedin.com/in/gaurav-waghmode-255b303a4",
+  linkedin: "https://www.linkedin.com/in/gaurav-waghmode-255b303a4",
   title: "MCA student · software development · web technologies · database systems",
   projects: [
     { number: "01", name: "Student Voice", kind: "Academic web development project", mark: "SV", color: "lime", summary: "A Flask application for submitting student grievances and routing them through a structured review workflow.", details: ["Identified and anonymous reporting", "Private ticket codes for anonymous report tracking", "Role-based assignments, status updates and escalation records", "Audit history and in-app notifications"], stack: "Flask · Python · SQLAlchemy · SQLite", link: "https://github.com/Impro156/mca-client-side-web-portfolio/tree/main/projects/student-voice" },
