@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registered | City Care Hospital</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><strong>City Care Hospital</strong><nav><a href="index.html">Home</a></nav></header>
+<main><h1>Registration received</h1><div class="card"><p>Your reference number:</p><h2 id="ref"></h2><p id="msg"></p></div><a class="btn" href="index.html">Back to home</a></main>
+<script>const u=new URLSearchParams(location.search);document.getElementById("ref").textContent=u.get("ref")||"-";
+document.getElementById("msg").textContent=u.get("p")==="High"?"Marked as high priority. Go to the Emergency desk and show this number. If the situation is critical, call 108 or 112 now.":"Please show this number at the front desk on your visit date.";</script></body></html>

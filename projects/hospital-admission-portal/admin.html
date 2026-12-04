@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff | City Care Hospital</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><strong>City Care Hospital: Staff</strong><nav><a href="index.html">Home</a></nav></header>
+<main><h1>Registrations</h1><p class="sub mode"></p>
+<form id="lg" class="hide"><label for="em">Staff email</label><input id="em" type="email" required><label for="pw">Password</label><input id="pw" type="password" required><button class="btn" type="submit">Sign in</button><p id="le" class="high"></p></form>
+<div id="app" class="hide"><label for="flt">Filter by reason</label><select id="flt"><option value="">All</option><option>Regular Checkup</option><option>Emergency</option><option>Accident</option><option>Pregnancy</option><option>Other</option></select>
+<div class="wrap"><table><thead><tr><th>Ref</th><th>Name</th><th>Age</th><th>Phone</th><th>Reason</th><th>Dept</th><th>Date</th><th>Priority</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div></div></main>
+<script src="js/config.js"></script><script src="js/app.js"></script>
+<script>
+let tok=null,all=[];const $=id=>document.getElementById(id);
+async function load(){try{all=await listPatients(tok)}catch(e){$("le").textContent=e.message;return}
+ all.sort((a,b)=>(b.priority==="High")-(a.priority==="High"));draw()}
+function draw(){const f=$("flt").value;$("tb").innerHTML=all.filter(p=>!f||p.visit_type===f).map(p=>`<tr><td>${esc(p.ref)}</td><td>${esc(p.name)}</td><td>${esc(p.age)}</td><td>${esc(p.phone)}</td><td>${esc(p.visit_type)}</td><td>${esc(p.department)}</td><td>${esc(p.preferred_date||"Now")}</td><td class="${p.priority==="High"?"high":""}">${esc(p.priority)}</td>
+<td><select onchange="upd('${esc(p.ref)}',this.value)">${["Pending","Admitted","Done"].map(s=>`<option${s===p.status?" selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")||'<tr><td colspan="9">No registrations yet.</td></tr>'}
+async function upd(r,s){await setStatus(r,s,tok);all.forEach(p=>{if(p.ref===r)p.status=s})}
+$("flt").onchange=draw;
+if(LIVE){$("lg").classList.remove("hide");$("lg").onsubmit=async e=>{e.preventDefault();try{tok=await staffLogin($("em").value,$("pw").value);$("lg").classList.add("hide");$("app").classList.remove("hide");load()}catch(x){$("le").textContent=x.message}}}
+else{$("app").classList.remove("hide");load()}
+</script></body></html>

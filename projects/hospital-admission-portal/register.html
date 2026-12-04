@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Register | City Care Hospital</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><strong>City Care Hospital</strong><nav><a href="index.html">Home</a><a href="admin.html">Staff</a></nav></header>
+<main><h1>Patient Registration</h1><p class="sub mode"></p>
+<div id="urgent" class="warn hide"><strong>Urgent case:</strong> call 108 or 112 now if the patient is in danger. Registering here helps the desk prepare.</div>
+<form id="f">
+<label for="name">Full name</label><input id="name" required minlength="2">
+<div class="row"><div><label for="age">Age</label><input id="age" type="number" min="0" max="120" required></div>
+<div><label for="gender">Gender</label><select id="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></div></div>
+<label for="phone">Phone (10 digits)</label><input id="phone" type="tel" pattern="[0-9]{10}" title="Enter 10 digits" required>
+<label for="type">Reason for visit</label><select id="type" required><option value="">Select</option><option>Regular Checkup</option><option>Emergency</option><option>Accident</option><option>Pregnancy</option><option>Other</option></select>
+<label for="dept">Department</label><select id="dept"><option>General Medicine</option><option>Emergency</option><option>Orthopaedics</option><option>Gynaecology and Obstetrics</option><option>Paediatrics</option><option>Cardiology</option></select>
+<div id="weeksBox" class="hide"><label for="weeks">Weeks of pregnancy</label><input id="weeks" type="number" min="1" max="45"></div>
+<div id="dateBox"><label for="date">Preferred date</label><input id="date" type="date"></div>
+<label for="details">Short description</label><textarea id="details" rows="3" maxlength="300"></textarea>
+<button class="btn" type="submit">Submit registration</button><p id="err" class="high"></p>
+</form></main>
+<footer class="sub">College project demo. Use dummy data only.</footer>
+<script src="js/config.js"></script><script src="js/app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const urgent=t=>t==="Emergency"||t==="Accident";
+function sync(){const t=$("type").value;
+ $("urgent").classList.toggle("hide",!urgent(t));$("dateBox").classList.toggle("hide",urgent(t));
+ $("weeksBox").classList.toggle("hide",t!=="Pregnancy");
+ if(urgent(t))$("dept").value=t==="Accident"?"Orthopaedics":"Emergency";if(t==="Pregnancy")$("dept").value="Gynaecology and Obstetrics";}
+$("date").min=new Date().toISOString().split("T")[0];
+const q=new URLSearchParams(location.search).get("type");if(q)$("type").value=q;sync();$("type").onchange=sync;
+$("f").onsubmit=async e=>{e.preventDefault();const t=$("type").value;
+ if(!urgent(t)&&!$("date").value){$("err").textContent="Please choose a preferred date.";return}
+ const ref="HP-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ const p={ref,name:$("name").value.trim(),age:+$("age").value,gender:$("gender").value,phone:$("phone").value,visit_type:t,department:$("dept").value,
+  preferred_date:urgent(t)?null:$("date").value,details:($("details").value+($("weeks").value?" | Pregnancy weeks: "+$("weeks").value:"")).trim(),
+  priority:urgent(t)?"High":"Normal",status:"Pending"};
+ try{await savePatient(p);location.href="confirmation.html?ref="+ref+"&p="+p.priority}catch(x){$("err").textContent=x.message}};
+</script></body></html>
