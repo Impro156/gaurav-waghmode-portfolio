@@ -8,7 +8,7 @@ window.PORTFOLIO = {
   linkedin: "https://linkedin.com/in/gaurav-waghmode-255b303a4",
   title: "MCA student · software development · web technologies · database systems",
   projects: [
-    { number: "01", name: "Student Voice", kind: "Academic web development project", mark: "SV", color: "lime", summary: "A student grievance reporting platform concept designed to help issues reach the right people.", details: ["Issue submissions, including anonymous reporting", "Escalation across teachers, faculty, departments and institutional leadership", "Duplicate report detection", "Supabase backed implementation"], stack: "HTML · JavaScript · Supabase", link: "" },
+    { number: "01", name: "Student Voice", kind: "Academic web development project", mark: "SV", color: "lime", summary: "A Flask application for submitting student grievances and routing them through a structured review workflow.", details: ["Identified and anonymous reporting", "Private ticket codes for anonymous report tracking", "Role-based assignments, status updates and escalation records", "Audit history and in-app notifications"], stack: "Flask · Python · SQLAlchemy · SQLite", link: "https://github.com/Impro156/Python-/tree/main/Student-Voice-Project" },
     { number: "02", name: "Java Banking System", kind: "Group project", mark: "JB", color: "blue", summary: "A group application built to practise object oriented programming through a banking system.", details: ["Abstraction", "Encapsulation", "Inheritance", "Polymorphism"], stack: "Java · OOP", link: "" }
   ],
   skills: [
